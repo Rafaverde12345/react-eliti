@@ -4,35 +4,24 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [numero, setNumero] = useState(0)
-  const [inputValue,setInputValue] = useState('')
+  const [number,setNumber] = useState(0)
 
-  function add() {
-    setNumero(numero + 1)
+  function agg() {
+  setNumber(number + 1)
   }
 
-  function tuNumero() {
-    const newNumber = parseInt(inputValue) || 0
-    setNumero(numero + newNumber)
-    setInputValue('')
-
+  function diminuir() {
+    setNumber(number * 324)
   }
-  
   return (
-    <>
+  <div>
+    <h1>Contador</h1>
+    <p>{number}</p>
+    <button onClick={agg}>mais</button>
+    <button onClick={diminuir}>Menos</button>
+  </div>
 
-      <h1>Contador</h1>
-
-      <p>{numero}</p>
-      <button onClick={add}>mais</button>
-      <input
-      type='number'
-      value={inputValue}
-      onChange={(e) => setInputValue(e.target.value)}
-      ></input>
-      <button onClick={tuNumero}>Agg</button>
-    </>
   )
-}
 
+}
 export default App
